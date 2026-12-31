@@ -6,7 +6,7 @@
 
 ## 安装
 
-**首次在 Mac 上打开时请注意**，ZBS Mouse 0.2.1 采用临时签名，未经 Apple 公证。Gatekeeper 可能会阻止启动。[查看 Apple 的说明](https://support.apple.com/zh-cn/102445)。 你也可以[从源码构建](https://github.com/romansalin/zbs-mouse/blob/main/docs/README.zh-CN.md#开发)。
+**首次在 Mac 上打开时请注意**，ZBS Mouse 0.3.0 采用临时签名，未经 Apple 公证。Gatekeeper 可能会阻止启动。[查看 Apple 的说明](https://support.apple.com/zh-cn/102445)。 你也可以[从源码构建](https://github.com/romansalin/zbs-mouse/blob/main/docs/README.zh-CN.md#开发)。
 
 ```sh
 brew install --cask romansalin/tap/zbs-mouse
@@ -17,6 +17,8 @@ brew install --cask romansalin/tap/zbs-mouse
 全新安装后，首次启动时会默认开启**登录时打开**。可在**设置 → 通用**中关闭。升级会保留原有设置。
 
 ## 更新
+
+如果打算退回 0.2.1 版，请先[备份配置文件](https://github.com/romansalin/zbs-mouse/blob/v0.3.0/docs/README.zh-CN.md#编辑配置文件)。旧版无法读取包含自定义按键名称或第 6 至第 32 号按键数据的配置文件。
 
 在 ZBS Mouse 中选择**检查更新…**，或运行以下命令。`--greedy` 选项会将内置更新功能的应用纳入检查范围。
 

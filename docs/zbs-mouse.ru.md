@@ -6,7 +6,7 @@
 
 ## Установка
 
-**Первый запуск на Mac.** У ZBS Mouse 0.2.1 локальная подпись ad hoc, без нотариального заверения Apple. Gatekeeper может заблокировать запуск. [Пояснение Apple](https://support.apple.com/ru-ru/102445). Можно также [собрать приложение из исходников](https://github.com/romansalin/zbs-mouse/blob/main/docs/README.ru.md#разработка).
+**Первый запуск на Mac.** У ZBS Mouse 0.3.0 локальная подпись ad hoc, без нотариального заверения Apple. Gatekeeper может заблокировать запуск. [Пояснение Apple](https://support.apple.com/ru-ru/102445). Можно также [собрать приложение из исходников](https://github.com/romansalin/zbs-mouse/blob/main/docs/README.ru.md#разработка).
 
 ```sh
 brew install --cask romansalin/tap/zbs-mouse
@@ -17,6 +17,8 @@ brew install --cask romansalin/tap/zbs-mouse
 При новой установке ZBS Mouse включает автозапуск при первом открытии. Выключить его можно в разделе **Настройки → Основные**. При обновлении сохранится прежняя настройка.
 
 ## Обновление
+
+Если планируешь вернуться к 0.2.1, сначала [сохрани копию настроек](https://github.com/romansalin/zbs-mouse/blob/v0.3.0/docs/README.ru.md#файл-настроек). Версия 0.2.1 не прочитает файл с новыми названиями кнопок или данными о кнопках 6–32.
 
 В ZBS Mouse выбери **Проверить обновления…** или выполни команду ниже. Флаг `--greedy` включает в проверку приложения со встроенным обновлением.
 
