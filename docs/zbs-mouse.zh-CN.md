@@ -6,7 +6,7 @@
 
 ## 安装
 
-**首次在 Mac 上打开时请注意**，ZBS Mouse 0.2.0 采用临时签名，未经 Apple 公证。Gatekeeper 可能会阻止启动。[查看 Apple 的说明](https://support.apple.com/zh-cn/102445)。 你也可以[从源码构建](https://github.com/romansalin/zbs-mouse/blob/main/docs/README.zh-CN.md#开发)。
+**首次在 Mac 上打开时请注意**，ZBS Mouse 0.2.1 采用临时签名，未经 Apple 公证。Gatekeeper 可能会阻止启动。[查看 Apple 的说明](https://support.apple.com/zh-cn/102445)。 你也可以[从源码构建](https://github.com/romansalin/zbs-mouse/blob/main/docs/README.zh-CN.md#开发)。
 
 ```sh
 brew install --cask romansalin/tap/zbs-mouse

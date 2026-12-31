@@ -4,7 +4,7 @@ English · [Русский](README.ru.md) · [简体中文](README.zh-CN.md)
 
 Install macOS apps and command-line tools from `romansalin/tap` with [Homebrew](https://brew.sh/). Run the package’s command in Terminal.
 
-> **First launch on macOS.** ZBS Mouse 0.2.0 is ad-hoc signed and lacks Apple notarization. Gatekeeper may block it. [Apple explains the warning](https://support.apple.com/en-us/102445).
+> **First launch on macOS.** ZBS Mouse 0.2.1 is ad-hoc signed and lacks Apple notarization. Gatekeeper may block it. [Apple explains the warning](https://support.apple.com/en-us/102445).
 
 | Package | What it does | Install |
 | --- | --- | --- |

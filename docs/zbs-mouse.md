@@ -6,7 +6,7 @@
 
 ## Install
 
-**First launch on macOS.** ZBS Mouse 0.2.0 is ad-hoc signed and lacks Apple notarization. Gatekeeper may block it. [Apple explains the warning](https://support.apple.com/en-us/102445). You can also [build from source](https://github.com/romansalin/zbs-mouse/blob/main/docs/README.md#development).
+**First launch on macOS.** ZBS Mouse 0.2.1 is ad-hoc signed and lacks Apple notarization. Gatekeeper may block it. [Apple explains the warning](https://support.apple.com/en-us/102445). You can also [build from source](https://github.com/romansalin/zbs-mouse/blob/main/docs/README.md#development).
 
 ```sh
 brew install --cask romansalin/tap/zbs-mouse

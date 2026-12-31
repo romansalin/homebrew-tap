@@ -6,7 +6,7 @@
 
 ## Установка
 
-**Первый запуск на Mac.** У ZBS Mouse 0.2.0 локальная подпись ad hoc, без нотариального заверения Apple. Gatekeeper может заблокировать запуск. [Пояснение Apple](https://support.apple.com/ru-ru/102445). Можно также [собрать приложение из исходников](https://github.com/romansalin/zbs-mouse/blob/main/docs/README.ru.md#разработка).
+**Первый запуск на Mac.** У ZBS Mouse 0.2.1 локальная подпись ad hoc, без нотариального заверения Apple. Gatekeeper может заблокировать запуск. [Пояснение Apple](https://support.apple.com/ru-ru/102445). Можно также [собрать приложение из исходников](https://github.com/romansalin/zbs-mouse/blob/main/docs/README.ru.md#разработка).
 
 ```sh
 brew install --cask romansalin/tap/zbs-mouse
