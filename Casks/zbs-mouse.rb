@@ -1,6 +1,6 @@
 cask "zbs-mouse" do
-  version "0.1.0"
-  sha256 "8fb191958f70da8782cd3032289a9f9100f99f6c09c4cf986fb351a8f35bd4f0"
+  version "0.2.0"
+  sha256 "64bb4f64c2d62e8eb4005d4205812119acf239ff7a4f102b5f972509b270f9d5"
 
   url "https://github.com/romansalin/zbs-mouse/releases/download/v#{version}/zbs-mouse-universal.zip"
   name "ZBS Mouse"
