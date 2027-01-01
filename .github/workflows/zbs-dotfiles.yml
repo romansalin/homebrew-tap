@@ -1,0 +1,93 @@
+name: zbs dotfiles
+
+on:
+  pull_request:
+    paths:
+      - Formula/zbs-dotfiles.rb
+      - scripts/launcher.py
+      - scripts/update-zbs-dotfiles.py
+      - tests/test_formula.py
+      - .github/workflows/zbs-dotfiles.yml
+  schedule:
+    - cron: "23 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: macos-26
+    timeout-minutes: 20
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
+      checksum: ${{ steps.release.outputs.checksum }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the latest stable GitHub release
+        id: release
+        if: github.event_name != 'pull_request'
+        run: |
+          tag=$(python3 scripts/update-zbs-dotfiles.py latest)
+          if ! git diff --quiet -- Formula/zbs-dotfiles.rb; then
+            echo "tag=$tag" >> "$GITHUB_OUTPUT"
+            echo "checksum=$(git hash-object Formula/zbs-dotfiles.rb)" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install and exercise the candidate in a disposable home
+        if: github.event_name != 'schedule' || steps.release.outputs.tag != ''
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+        run: |
+          brew tap romansalin/tap "$GITHUB_WORKSPACE"
+          cp Formula/zbs-dotfiles.rb "$(brew --repo romansalin/tap)/Formula/"
+          brew install romansalin/tap/zbs-dotfiles
+          brew test romansalin/tap/zbs-dotfiles
+          brew style Formula/zbs-dotfiles.rb
+          brew audit --formula romansalin/tap/zbs-dotfiles
+          python3 tests/test_formula.py -v
+
+  propose:
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.check.outputs.tag != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      TAG: ${{ needs.check.outputs.tag }}
+      CHECKSUM: ${{ needs.check.outputs.checksum }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Regenerate the tested formula without executing the release
+        run: |
+          python3 scripts/update-zbs-dotfiles.py "$TAG"
+          test "$(git hash-object Formula/zbs-dotfiles.rb)" = "$CHECKSUM"
+          branch="updates/zbs-dotfiles-$TAG"
+          if git ls-remote --exit-code --heads origin "$branch"; then
+            git fetch origin "refs/heads/$branch"
+            git diff --exit-code FETCH_HEAD -- Formula/zbs-dotfiles.rb
+          else
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add Formula/zbs-dotfiles.rb
+            git commit -m "Update zbs-dotfiles to $TAG"
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+      - name: Open a pull request or provide a review link
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="updates/zbs-dotfiles-$TAG"
+          url=$(gh pr list --head "$branch" --state all --json url --jq '.[0].url // empty')
+          if [[ -z "$url" ]]; then
+            if ! url=$(gh pr create --base main --head "$branch" \
+              --title "Update zbs-dotfiles to $TAG" \
+              --body "Verified the archive, Git commit and macOS installation for $TAG."); then
+              url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1"
+              echo "::warning::Open a pull request manually at $url"
+            fi
+          fi
+          echo "[Review zbs-dotfiles $TAG]($url)" >> "$GITHUB_STEP_SUMMARY"

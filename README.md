@@ -8,10 +8,11 @@ Install macOS apps and command-line tools from `romansalin/tap` with [Homebrew](
 
 | Package | What it does | Install |
 | --- | --- | --- |
+| [zbs dotfiles](docs/zbs-dotfiles.md) | Preview and install macOS dotfiles with chezmoi | `brew install romansalin/tap/zbs-dotfiles` |
 | [ZBS Mouse](docs/zbs-mouse.md) | Remap mouse buttons and horizontal scrolling per app on macOS 14+ | `brew install --cask romansalin/tap/zbs-mouse` |
 
 Select a package name for setup, updates and removal instructions.
 
-## Publish a cask update
+## Publish an update
 
-Each app has its own release instructions. See [Publishing ZBS Mouse](docs/zbs-mouse.md#publish-a-cask-update).
+See [zbs dotfiles](docs/zbs-dotfiles.md#update-the-formula) or [ZBS Mouse](docs/zbs-mouse.md#publish-a-cask-update).
