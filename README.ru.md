@@ -8,10 +8,11 @@
 
 | Пакет | Что делает | Установка |
 | --- | --- | --- |
+| [zbs dotfiles](docs/zbs-dotfiles.ru.md) | Показывает изменения и настраивает macOS через chezmoi | `brew install romansalin/tap/zbs-dotfiles` |
 | [ZBS Mouse](docs/zbs-mouse.ru.md) | Настраивает кнопки мыши и горизонтальную прокрутку для каждого приложения на macOS 14 и новее | `brew install --cask romansalin/tap/zbs-mouse` |
 
 Нажми на название пакета, чтобы узнать, как его настроить, обновить или удалить.
 
 ## Публикация обновлений
 
-У каждого приложения своя инструкция. См. [публикацию ZBS Mouse](docs/zbs-mouse.ru.md#публикация-обновления).
+См. инструкции для [zbs dotfiles](docs/zbs-dotfiles.ru.md#обновление-формулы) и [ZBS Mouse](docs/zbs-mouse.ru.md#публикация-обновления).
