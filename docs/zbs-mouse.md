@@ -6,7 +6,7 @@
 
 ## Install
 
-**First launch on macOS.** ZBS Mouse 0.3.0 is ad-hoc signed and lacks Apple notarization. Gatekeeper may block it. [Apple explains the warning](https://support.apple.com/en-us/102445). You can also [build from source](https://github.com/romansalin/zbs-mouse/blob/main/docs/README.md#development).
+**First launch on macOS.** ZBS Mouse 0.4.0 is ad-hoc signed and lacks Apple notarization. Gatekeeper may block it. [Apple explains the warning](https://support.apple.com/en-us/102445). You can also [build from source](https://github.com/romansalin/zbs-mouse/blob/main/docs/README.md#development).
 
 ```sh
 brew install --cask romansalin/tap/zbs-mouse
@@ -18,7 +18,7 @@ On a new installation, ZBS Mouse enables **Open at login** on first launch. You 
 
 ## Update
 
-If you might return to 0.2.1, [back up your configuration](https://github.com/romansalin/zbs-mouse/blob/v0.3.0/docs/README.md#edit-the-config-file) first. Older versions cannot read custom button names or saved buttons 6–32.
+Before upgrading, [back up your profiles](https://github.com/romansalin/zbs-mouse/blob/v0.4.0/docs/README.md#edit-the-config-file). Version 0.3.0 cannot read profiles with the zoom presets. If you return to 0.3.0, restore a compatible backup.
 
 Choose **Check for Updates…** in ZBS Mouse, or run this command. The `--greedy` option includes apps with a built-in updater.
 
